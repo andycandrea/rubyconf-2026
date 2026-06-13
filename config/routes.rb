@@ -8,4 +8,8 @@ Rails.application.routes.draw do
 
   # Defines the root path route ("/")
   # root "posts#index"
+
+  ApplicationRecord.descendants.each do |model|
+    resources model.model_name.plural
+  end
 end

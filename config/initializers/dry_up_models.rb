@@ -1,10 +1,3 @@
-# ApplicationRecord must be loaded first
-require Rails.root.join("app/models/application_record.rb")
-
-Rails.root.join("app/models").children.select(&:file?).each do |file|
-  require(file)
-end
-
 ApplicationRecord.descendants.each do |model|
   model.columns.each do |column|
     # Let's validate that columns with null constraints aren't null
