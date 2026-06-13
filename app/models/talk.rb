@@ -7,16 +7,4 @@ class Talk < ApplicationRecord
     beginner: "beginner",
     intermediate: "intermediate",
     advanced: "advanced"
-
-  validates :abstract, presence: true
-  validates :difficulty, presence: true
-  validates :title, presence: true
-
-  validates :duration, numericality: true
-
-  validates :accepted, comparison: {other_than: nil}
-  validates :lightning, comparison: {other_than: nil}
-
-  belongs_to :speaker
-  has_many :reviews
 end
