@@ -22,10 +22,11 @@ gem "ruby_llm"
 group :development, :test do
   gem "brakeman", require: false
   gem "bundler-audit", require: false
-  gem "debug", platforms: %i[mri windows], require: "debug/prelude"
   gem "openapi_first"
+  gem "pry-byebug"
   gem "rspec-rails", "~> 8.0"
   gem "rswag-specs"
+  gem "shoulda-matchers"
   gem "standard"
   gem "standard-rails"
   gem "standard-rspec"
