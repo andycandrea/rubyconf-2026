@@ -43,7 +43,9 @@ module Crudable
     end
 
     def model_params
-      params.fetch(model.model_name.param_key, {})
+      params
+        .require(model.model_name.param_key)
+        .permit(*(model.column_names - %w[id created_at updated_at]))
     end
 
     def model
