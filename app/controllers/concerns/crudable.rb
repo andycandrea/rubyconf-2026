@@ -4,6 +4,8 @@ module Crudable
   included do
     before_action :set_record, only: %i[show update destroy]
 
+    around_action :validates_response_schema!
+
     def index
       @records = model.all
 
@@ -26,7 +28,7 @@ module Crudable
 
     def update
       if valid_request? && @record.update(model_params)
-        render json: @record
+        render status: :no_content
       else
         render json: {errors: request_errors}, status: :unprocessable_content
       end
@@ -66,6 +68,36 @@ module Crudable
 
     def request_errors
       @record.errors.full_messages + (@schema_errors || [])
+    end
+
+    # This really doesn't do anything in here since we're already locking down
+    # what's returned from the model, but it *can* be useful in less contrived
+    # code to ensure that you're only returning what's viewable to a particular
+    # user or class of user.
+    #
+    # Proof of concept; does not account for the unhappy path
+    def validates_response_schema!
+      yield
+
+      return unless response.successful?
+      return if response.body.blank?
+
+      converter = SchemaConverter.new(model)
+      schema = case params[:action].to_s
+      when "index"
+        converter.for_collection
+      else
+        converter.for_single_record(exclude_non_writable: false)
+      end
+
+      validation_errors = JSONSchemer
+        .schema(schema)
+        .validate(JSON.parse(response.body))
+        .to_a
+        .pluck("error")
+      if validation_errors.any?
+        raise("Invalid schema: #{validation_errors.join(", ")}")
+      end
     end
 
     def model

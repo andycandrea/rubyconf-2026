@@ -5,7 +5,7 @@
 # features of JSON Schema/Open API or nested associations.
 class SchemaConverter
   COLUMN_DETAIL_MAPPING = {
-    integer: {type: "number"},
+    integer: {type: "integer"},
     string: {type: "string"},
     text: {type: "string"},
     boolean: {type: "boolean"},
