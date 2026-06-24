@@ -464,6 +464,7 @@ DEPENDENCIES
   brakeman
   bundler-audit
   image_processing (~> 1.2)
+  json_schemer
   kamal
   openapi_first
   pg (~> 1.1)
