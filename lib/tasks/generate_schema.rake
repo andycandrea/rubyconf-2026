@@ -13,7 +13,7 @@ namespace :schema do
       paths: {}
     }
 
-    ApplicationRecord.descendants.each do |model|
+    ApplicationRecord.descendants.sort_by(&:name).each do |model|
       model_name = model.model_name
       url_helpers = Rails.application.routes.url_helpers
       converter = SchemaConverter.new(model)

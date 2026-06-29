@@ -54,7 +54,8 @@ class SchemaConverter
 
   def to_json_schema(exclude_non_writable)
     required = []
-    props = @klass.columns.each_with_object({}) do |column, schema_definition|
+    sorted_columns = @klass.columns.sort_by(&:name)
+    props = sorted_columns.each_with_object({}) do |column, schema_definition|
       column_schema = COLUMN_DETAIL_MAPPING[column.sql_type_metadata.type].dup
 
       if exclude_non_writable && NON_WRITABLE_COLUMNS.include?(column.name)
@@ -85,7 +86,7 @@ class SchemaConverter
       schema_definition
     end
 
-    {properties: props, required:}
+    {properties: props, required: required.sort}
   end
 
   def nullable?(column)
