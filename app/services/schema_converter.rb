@@ -39,6 +39,17 @@ class SchemaConverter
     }
   end
 
+  def request_body
+    {
+      required: true,
+      content: {
+        "application/json": {
+          schema: for_single_record
+        }
+      }
+    }
+  end
+
   private
 
   def to_json_schema(exclude_non_writable)
