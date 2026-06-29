@@ -49,4 +49,6 @@ ApplicationRecord.descendants.each do |model|
       end
     end
   end
+rescue ActiveRecord::NoDatabaseError, ActiveRecord::StatementInvalid
+  next
 end
