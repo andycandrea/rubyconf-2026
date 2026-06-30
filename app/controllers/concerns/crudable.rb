@@ -28,7 +28,7 @@ module Crudable
 
     def update
       if valid_request? && @record.update(model_params)
-        render status: :no_content
+        render json: @record, status: :ok
       else
         render json: {errors: request_errors}, status: :unprocessable_content
       end
@@ -36,7 +36,7 @@ module Crudable
 
     def destroy
       if @record.destroy
-        render json: {success: true}
+        render status: :no_content
       else
         render json: {errors: request_errors}, status: :unprocessable_content
       end
@@ -86,6 +86,8 @@ module Crudable
       schema = case params[:action].to_s
       when "index"
         converter.for_collection
+      when "destroy"
+        return
       else
         converter.for_single_record(exclude_non_writable: false)
       end

@@ -4,9 +4,9 @@ RSpec.describe Talk, type: :model do
   describe "enums" do
     it do
       is_expected.to define_enum_for(:track).with_values(
-        ai: "ai",
-        beautiful_ruby: "beautiful_ruby",
-        weird_ruby: "weird_ruby"
+        ai: "Living with the Robots",
+        beautiful_ruby: "Beautiful Ruby",
+        weird_ruby: "Weird Ruby"
       ).backed_by_column_of_type(:string)
     end
     it do

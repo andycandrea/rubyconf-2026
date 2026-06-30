@@ -18,7 +18,7 @@ describe SchemaConverter do
                 description: "Detailed description of the talk"
               },
               "duration_minutes" => {
-                type: %w[null number],
+                type: %w[null integer],
                 description: "Length of the talk in minutes",
                 default: 30
               },
@@ -50,7 +50,7 @@ describe SchemaConverter do
                 description: "URL to the slide deck"
               },
               "speaker_id" => {
-                type: "number",
+                type: "integer",
                 description: "The speaker presenting this talk"
               }
             },
@@ -67,7 +67,7 @@ describe SchemaConverter do
         expect(subject.for_single_record(exclude_non_writable: false)).to eq(
           {
             properties: {
-              "id" => {type: "number"},
+              "id" => {type: "integer"},
               "title" => {
                 type: "string",
                 description: "Title of the talk"
@@ -77,7 +77,7 @@ describe SchemaConverter do
                 description: "Detailed description of the talk"
               },
               "duration_minutes" => {
-                type: %w[null number],
+                type: %w[null integer],
                 description: "Length of the talk in minutes",
                 default: 30
               },
@@ -109,7 +109,7 @@ describe SchemaConverter do
                 description: "URL to the slide deck"
               },
               "speaker_id" => {
-                type: "number",
+                type: "integer",
                 description: "The speaker presenting this talk"
               },
               "created_at" => {type: "string", format: "date-time"},
@@ -134,7 +134,7 @@ describe SchemaConverter do
           items: {
             properties:
             {
-              "id" => {type: "number"},
+              "id" => {type: "integer"},
               "name" => {
                 type: "string",
                 description: "Full name of the speaker"
