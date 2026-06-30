@@ -1,0 +1,13 @@
+{
+  "name": "conference_os",
+  "version": "1.0.0",
+  "main": "index.js",
+  "repository": "git@github.com:andycandrea/rubyconf-2026.git",
+  "author": "andrewcandrea@gmail.com",
+  "license": "MIT",
+  "dependencies": {},
+  "devDependencies": {
+    "openapi-typescript": "^7.13.0",
+    "typescript": "^6.0.3"
+  }
+}

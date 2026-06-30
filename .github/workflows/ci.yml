@@ -87,3 +87,25 @@ jobs:
 
       - name: Check swagger.json is up to date
         run: git diff --exit-code swagger/crud/swagger.json
+
+  typescript_drift:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v5
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: lts/*
+          cache: yarn
+
+      - name: Install dependencies
+        run: yarn install --frozen-lockfile
+
+      - name: Regenerate TypeScript types
+        run: yarn openapi-typescript swagger/crud/swagger.json -o frontend/types/schema.d.ts
+
+      - name: Check schema.d.ts is up to date
+        run: git diff --exit-code frontend/types/schema.d.ts
