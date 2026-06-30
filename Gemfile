@@ -23,6 +23,8 @@ gem "ruby_llm"
 group :development, :test do
   gem "brakeman", require: false
   gem "bundler-audit", require: false
+  gem "database_cleaner"
+  gem "factory_bot_rails"
   gem "openapi_first"
   gem "pry-byebug"
   gem "rspec-rails", "~> 8.0"
