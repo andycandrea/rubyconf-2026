@@ -476,6 +476,7 @@ DEPENDENCIES
   bundler-audit
   database_cleaner
   factory_bot_rails
+  faraday
   image_processing (~> 1.2)
   json_schemer
   kamal

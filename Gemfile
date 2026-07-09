@@ -15,6 +15,7 @@ gem "image_processing", "~> 1.2"
 gem "kamal", require: false
 gem "thruster", require: false
 
+gem "faraday"
 gem "json_schemer"
 gem "rswag-api"
 gem "rswag-ui"

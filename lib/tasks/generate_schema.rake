@@ -42,7 +42,7 @@ namespace :schema do
       # Show
       show_schema = converter.for_single_record(exclude_non_writable: false)
       show_endpoint_schema = {
-        summary: "Get a specific #{model_name.singular}",
+        summary: "Fetch #{model_name.singular}",
         description: "Returns data for a specific #{model_name.singular}",
         parameters: [id_param],
         responses: {
@@ -109,7 +109,7 @@ namespace :schema do
       # Index
       index_schema = converter.for_collection
       index_endpoint_schema = {
-        summary: "Get all #{model_name.plural}",
+        summary: "Fetch #{model_name.plural}",
         description: "Returns data for all #{model_name.plural}",
         parameters: [],
         responses: {
@@ -126,7 +126,7 @@ namespace :schema do
 
       # Create
       create_endpoint_schema = {
-        summary: "Create new #{model_name.singular}",
+        summary: "Create #{model_name.singular}",
         description: "Creates and returns data for new #{model_name.singular}",
         parameters: [],
         requestBody: converter.request_body,
