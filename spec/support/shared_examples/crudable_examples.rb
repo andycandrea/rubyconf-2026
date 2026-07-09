@@ -13,6 +13,8 @@ RSpec.shared_examples("a CRUD controller") do |model|
     properties: {errors: {type: "array", items: {type: "string"}}}
   }
 
+  required_writable_column = converter.for_single_record[:required].first
+
   path "/#{route_key}" do
     get("list #{route_key}") do
       response(200, "successful") do
@@ -56,7 +58,9 @@ RSpec.shared_examples("a CRUD controller") do |model|
       end
 
       response(422, "unprocessable") do
-        let(param_key) { {singular_route_key => {updated_at: nil}} }
+        let(param_key) do
+          {singular_route_key => {required_writable_column => nil}}
+        end
 
         schema(error_schema)
 
@@ -110,7 +114,9 @@ RSpec.shared_examples("a CRUD controller") do |model|
 
       response(422, "unprocessable") do
         let(:id) { record.id }
-        let(param_key) { {singular_route_key => {updated_at: nil}} }
+        let(param_key) do
+          {singular_route_key => {required_writable_column => nil}}
+        end
         let!(:record) { create(param_key) }
 
         schema(error_schema)
@@ -148,7 +154,9 @@ RSpec.shared_examples("a CRUD controller") do |model|
 
       response(422, "unprocessable") do
         let(:id) { record.id }
-        let(param_key) { {singular_route_key => {updated_at: nil}} }
+        let(param_key) do
+          {singular_route_key => {required_writable_column => nil}}
+        end
         let!(:record) { create(param_key) }
 
         schema(error_schema)

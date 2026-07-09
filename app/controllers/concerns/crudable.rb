@@ -55,7 +55,9 @@ module Crudable
     end
 
     def valid_request?
-      schema = SchemaConverter.new(model).for_single_record
+      # We shouldn't require every single key on an update
+      exclude_required = params[:action].to_s == "update"
+      schema = SchemaConverter.new(model).for_single_record(exclude_required:)
       schema_errors = JSONSchemer
         .schema(schema)
         .validate(model_params.to_unsafe_h)

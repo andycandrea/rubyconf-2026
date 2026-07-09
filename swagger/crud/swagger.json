@@ -1,1 +1,2050 @@
-{"openapi":"3.1.1","info":{"title":"CRUD API","version":"v1"},"paths":{"/reviews/{id}":{"get":{"summary":"Fetch review","description":"Returns data for a specific review","parameters":[{"name":"id","in":"path","description":"Review ID","required":true,"schema":{"type":"number"}}],"responses":{"200":{"description":"Review found","content":{"application/json":{"schema":{"properties":{"body":{"type":["null","string"],"description":"Written review text"},"created_at":{"type":"string","format":"date-time"},"id":{"type":"integer"},"rating":{"type":"integer","description":"Rating from 1 to 5"},"reviewer_name":{"type":"string","description":"Name of the reviewer"},"talk_id":{"type":"integer","description":"The talk being reviewed"},"updated_at":{"type":"string","format":"date-time"}},"required":["rating","reviewer_name","talk_id"],"type":"object","additionalProperties":false}}}}}},"patch":{"summary":"Update review","description":"Updates and returns data for review","parameters":[{"name":"id","in":"path","description":"Review ID","required":true,"schema":{"type":"number"}}],"requestBody":{"required":true,"content":{"application/json":{"schema":{"properties":{"body":{"type":["null","string"],"description":"Written review text"},"rating":{"type":"integer","description":"Rating from 1 to 5"},"reviewer_name":{"type":"string","description":"Name of the reviewer"},"talk_id":{"type":"integer","description":"The talk being reviewed"}},"required":["rating","reviewer_name","talk_id"],"type":"object","additionalProperties":false}}}},"responses":{"200":{"description":"Updated review","content":{"application/json":{"schema":{"properties":{"body":{"type":["null","string"],"description":"Written review text"},"created_at":{"type":"string","format":"date-time"},"id":{"type":"integer"},"rating":{"type":"integer","description":"Rating from 1 to 5"},"reviewer_name":{"type":"string","description":"Name of the reviewer"},"talk_id":{"type":"integer","description":"The talk being reviewed"},"updated_at":{"type":"string","format":"date-time"}},"required":["rating","reviewer_name","talk_id"],"type":"object","additionalProperties":false}}}},"422":{"description":"Failed to update review","content":{"application/json":{"schema":{"type":"object","properties":{"errors":{"type":"array","items":{"type":"string"}}}}}}}}},"put":{"summary":"Update review","description":"Updates and returns data for review","parameters":[{"name":"id","in":"path","description":"Review ID","required":true,"schema":{"type":"number"}}],"requestBody":{"required":true,"content":{"application/json":{"schema":{"properties":{"body":{"type":["null","string"],"description":"Written review text"},"rating":{"type":"integer","description":"Rating from 1 to 5"},"reviewer_name":{"type":"string","description":"Name of the reviewer"},"talk_id":{"type":"integer","description":"The talk being reviewed"}},"required":["rating","reviewer_name","talk_id"],"type":"object","additionalProperties":false}}}},"responses":{"200":{"description":"Updated review","content":{"application/json":{"schema":{"properties":{"body":{"type":["null","string"],"description":"Written review text"},"created_at":{"type":"string","format":"date-time"},"id":{"type":"integer"},"rating":{"type":"integer","description":"Rating from 1 to 5"},"reviewer_name":{"type":"string","description":"Name of the reviewer"},"talk_id":{"type":"integer","description":"The talk being reviewed"},"updated_at":{"type":"string","format":"date-time"}},"required":["rating","reviewer_name","talk_id"],"type":"object","additionalProperties":false}}}},"422":{"description":"Failed to update review","content":{"application/json":{"schema":{"type":"object","properties":{"errors":{"type":"array","items":{"type":"string"}}}}}}}}},"delete":{"summary":"Delete review","description":"Deletes a specific review","parameters":[{"name":"id","in":"path","description":"Review ID","required":true,"schema":{"type":"number"}}],"responses":{"204":{"description":"Successfully deleted review"},"422":{"description":"Failed to delete review","content":{"application/json":{"schema":{"type":"object","properties":{"errors":{"type":"array","items":{"type":"string"}}}}}}}}}},"/reviews":{"get":{"summary":"Fetch reviews","description":"Returns data for all reviews","parameters":[],"responses":{"200":{"description":"All reviews found","content":{"application/json":{"schema":{"type":"array","items":{"properties":{"body":{"type":["null","string"],"description":"Written review text"},"created_at":{"type":"string","format":"date-time"},"id":{"type":"integer"},"rating":{"type":"integer","description":"Rating from 1 to 5"},"reviewer_name":{"type":"string","description":"Name of the reviewer"},"talk_id":{"type":"integer","description":"The talk being reviewed"},"updated_at":{"type":"string","format":"date-time"}},"required":["rating","reviewer_name","talk_id"],"type":"object","additionalProperties":false}}}}}}},"post":{"summary":"Create review","description":"Creates and returns data for new review","parameters":[],"requestBody":{"required":true,"content":{"application/json":{"schema":{"properties":{"body":{"type":["null","string"],"description":"Written review text"},"rating":{"type":"integer","description":"Rating from 1 to 5"},"reviewer_name":{"type":"string","description":"Name of the reviewer"},"talk_id":{"type":"integer","description":"The talk being reviewed"}},"required":["rating","reviewer_name","talk_id"],"type":"object","additionalProperties":false}}}},"responses":{"201":{"description":"Created review","content":{"application/json":{"schema":{"properties":{"body":{"type":["null","string"],"description":"Written review text"},"created_at":{"type":"string","format":"date-time"},"id":{"type":"integer"},"rating":{"type":"integer","description":"Rating from 1 to 5"},"reviewer_name":{"type":"string","description":"Name of the reviewer"},"talk_id":{"type":"integer","description":"The talk being reviewed"},"updated_at":{"type":"string","format":"date-time"}},"required":["rating","reviewer_name","talk_id"],"type":"object","additionalProperties":false}}}},"422":{"description":"Failed to create review","content":{"application/json":{"schema":{"type":"object","properties":{"errors":{"type":"array","items":{"type":"string"}}}}}}}}}},"/speakers/{id}":{"get":{"summary":"Fetch speaker","description":"Returns data for a specific speaker","parameters":[{"name":"id","in":"path","description":"Speaker ID","required":true,"schema":{"type":"number"}}],"responses":{"200":{"description":"Speaker found","content":{"application/json":{"schema":{"properties":{"bio":{"type":["null","string"],"description":"Speaker biography for the conference program"},"company":{"type":["null","string"],"description":"Current employer or organization"},"created_at":{"type":"string","format":"date-time"},"email":{"type":"string","description":"Contact email address (unique per speaker)"},"id":{"type":"integer"},"name":{"type":"string","description":"Full name of the speaker"},"scholar":{"type":"boolean","description":"Whether the speaker is part of the Scholars program"},"updated_at":{"type":"string","format":"date-time"},"website":{"type":["null","string"],"description":"Personal or professional website URL"}},"required":["email","name","scholar"],"type":"object","additionalProperties":false}}}}}},"patch":{"summary":"Update speaker","description":"Updates and returns data for speaker","parameters":[{"name":"id","in":"path","description":"Speaker ID","required":true,"schema":{"type":"number"}}],"requestBody":{"required":true,"content":{"application/json":{"schema":{"properties":{"bio":{"type":["null","string"],"description":"Speaker biography for the conference program"},"company":{"type":["null","string"],"description":"Current employer or organization"},"email":{"type":"string","description":"Contact email address (unique per speaker)"},"name":{"type":"string","description":"Full name of the speaker"},"scholar":{"type":"boolean","description":"Whether the speaker is part of the Scholars program"},"website":{"type":["null","string"],"description":"Personal or professional website URL"}},"required":["email","name","scholar"],"type":"object","additionalProperties":false}}}},"responses":{"200":{"description":"Updated speaker","content":{"application/json":{"schema":{"properties":{"bio":{"type":["null","string"],"description":"Speaker biography for the conference program"},"company":{"type":["null","string"],"description":"Current employer or organization"},"created_at":{"type":"string","format":"date-time"},"email":{"type":"string","description":"Contact email address (unique per speaker)"},"id":{"type":"integer"},"name":{"type":"string","description":"Full name of the speaker"},"scholar":{"type":"boolean","description":"Whether the speaker is part of the Scholars program"},"updated_at":{"type":"string","format":"date-time"},"website":{"type":["null","string"],"description":"Personal or professional website URL"}},"required":["email","name","scholar"],"type":"object","additionalProperties":false}}}},"422":{"description":"Failed to update speaker","content":{"application/json":{"schema":{"type":"object","properties":{"errors":{"type":"array","items":{"type":"string"}}}}}}}}},"put":{"summary":"Update speaker","description":"Updates and returns data for speaker","parameters":[{"name":"id","in":"path","description":"Speaker ID","required":true,"schema":{"type":"number"}}],"requestBody":{"required":true,"content":{"application/json":{"schema":{"properties":{"bio":{"type":["null","string"],"description":"Speaker biography for the conference program"},"company":{"type":["null","string"],"description":"Current employer or organization"},"email":{"type":"string","description":"Contact email address (unique per speaker)"},"name":{"type":"string","description":"Full name of the speaker"},"scholar":{"type":"boolean","description":"Whether the speaker is part of the Scholars program"},"website":{"type":["null","string"],"description":"Personal or professional website URL"}},"required":["email","name","scholar"],"type":"object","additionalProperties":false}}}},"responses":{"200":{"description":"Updated speaker","content":{"application/json":{"schema":{"properties":{"bio":{"type":["null","string"],"description":"Speaker biography for the conference program"},"company":{"type":["null","string"],"description":"Current employer or organization"},"created_at":{"type":"string","format":"date-time"},"email":{"type":"string","description":"Contact email address (unique per speaker)"},"id":{"type":"integer"},"name":{"type":"string","description":"Full name of the speaker"},"scholar":{"type":"boolean","description":"Whether the speaker is part of the Scholars program"},"updated_at":{"type":"string","format":"date-time"},"website":{"type":["null","string"],"description":"Personal or professional website URL"}},"required":["email","name","scholar"],"type":"object","additionalProperties":false}}}},"422":{"description":"Failed to update speaker","content":{"application/json":{"schema":{"type":"object","properties":{"errors":{"type":"array","items":{"type":"string"}}}}}}}}},"delete":{"summary":"Delete speaker","description":"Deletes a specific speaker","parameters":[{"name":"id","in":"path","description":"Speaker ID","required":true,"schema":{"type":"number"}}],"responses":{"204":{"description":"Successfully deleted speaker"},"422":{"description":"Failed to delete speaker","content":{"application/json":{"schema":{"type":"object","properties":{"errors":{"type":"array","items":{"type":"string"}}}}}}}}}},"/speakers":{"get":{"summary":"Fetch speakers","description":"Returns data for all speakers","parameters":[],"responses":{"200":{"description":"All speakers found","content":{"application/json":{"schema":{"type":"array","items":{"properties":{"bio":{"type":["null","string"],"description":"Speaker biography for the conference program"},"company":{"type":["null","string"],"description":"Current employer or organization"},"created_at":{"type":"string","format":"date-time"},"email":{"type":"string","description":"Contact email address (unique per speaker)"},"id":{"type":"integer"},"name":{"type":"string","description":"Full name of the speaker"},"scholar":{"type":"boolean","description":"Whether the speaker is part of the Scholars program"},"updated_at":{"type":"string","format":"date-time"},"website":{"type":["null","string"],"description":"Personal or professional website URL"}},"required":["email","name","scholar"],"type":"object","additionalProperties":false}}}}}}},"post":{"summary":"Create speaker","description":"Creates and returns data for new speaker","parameters":[],"requestBody":{"required":true,"content":{"application/json":{"schema":{"properties":{"bio":{"type":["null","string"],"description":"Speaker biography for the conference program"},"company":{"type":["null","string"],"description":"Current employer or organization"},"email":{"type":"string","description":"Contact email address (unique per speaker)"},"name":{"type":"string","description":"Full name of the speaker"},"scholar":{"type":"boolean","description":"Whether the speaker is part of the Scholars program"},"website":{"type":["null","string"],"description":"Personal or professional website URL"}},"required":["email","name","scholar"],"type":"object","additionalProperties":false}}}},"responses":{"201":{"description":"Created speaker","content":{"application/json":{"schema":{"properties":{"bio":{"type":["null","string"],"description":"Speaker biography for the conference program"},"company":{"type":["null","string"],"description":"Current employer or organization"},"created_at":{"type":"string","format":"date-time"},"email":{"type":"string","description":"Contact email address (unique per speaker)"},"id":{"type":"integer"},"name":{"type":"string","description":"Full name of the speaker"},"scholar":{"type":"boolean","description":"Whether the speaker is part of the Scholars program"},"updated_at":{"type":"string","format":"date-time"},"website":{"type":["null","string"],"description":"Personal or professional website URL"}},"required":["email","name","scholar"],"type":"object","additionalProperties":false}}}},"422":{"description":"Failed to create speaker","content":{"application/json":{"schema":{"type":"object","properties":{"errors":{"type":"array","items":{"type":"string"}}}}}}}}}},"/talks/{id}":{"get":{"summary":"Fetch talk","description":"Returns data for a specific talk","parameters":[{"name":"id","in":"path","description":"Talk ID","required":true,"schema":{"type":"number"}}],"responses":{"200":{"description":"Talk found","content":{"application/json":{"schema":{"properties":{"abstract":{"type":"string","description":"Detailed description of the talk"},"accepted":{"type":"boolean","description":"Whether the talk has been accepted by the program committee"},"created_at":{"type":"string","format":"date-time"},"difficulty":{"type":"string","description":"Difficulty level","enum":["beginner","intermediate","advanced"]},"duration_minutes":{"type":["null","integer"],"description":"Length of the talk in minutes","default":30},"id":{"type":"integer"},"lightning":{"type":"boolean","description":"Whether this is a lightning talk"},"scheduled_at":{"type":["null","string"],"format":"date-time","description":"Scheduled datetime (if scheduled)"},"slides_url":{"type":["null","string"],"description":"URL to the slide deck"},"speaker_id":{"type":"integer","description":"The speaker presenting this talk"},"title":{"type":"string","description":"Title of the talk"},"track":{"type":["null","string"],"description":"Conference track","enum":["ai","beautiful_ruby","weird_ruby"]},"updated_at":{"type":"string","format":"date-time"}},"required":["abstract","accepted","difficulty","lightning","speaker_id","title"],"type":"object","additionalProperties":false}}}}}},"patch":{"summary":"Update talk","description":"Updates and returns data for talk","parameters":[{"name":"id","in":"path","description":"Talk ID","required":true,"schema":{"type":"number"}}],"requestBody":{"required":true,"content":{"application/json":{"schema":{"properties":{"abstract":{"type":"string","description":"Detailed description of the talk"},"accepted":{"type":"boolean","description":"Whether the talk has been accepted by the program committee"},"difficulty":{"type":"string","description":"Difficulty level","enum":["beginner","intermediate","advanced"]},"duration_minutes":{"type":["null","integer"],"description":"Length of the talk in minutes","default":30},"lightning":{"type":"boolean","description":"Whether this is a lightning talk"},"scheduled_at":{"type":["null","string"],"format":"date-time","description":"Scheduled datetime (if scheduled)"},"slides_url":{"type":["null","string"],"description":"URL to the slide deck"},"speaker_id":{"type":"integer","description":"The speaker presenting this talk"},"title":{"type":"string","description":"Title of the talk"},"track":{"type":["null","string"],"description":"Conference track","enum":["ai","beautiful_ruby","weird_ruby"]}},"required":["abstract","accepted","difficulty","lightning","speaker_id","title"],"type":"object","additionalProperties":false}}}},"responses":{"200":{"description":"Updated talk","content":{"application/json":{"schema":{"properties":{"abstract":{"type":"string","description":"Detailed description of the talk"},"accepted":{"type":"boolean","description":"Whether the talk has been accepted by the program committee"},"created_at":{"type":"string","format":"date-time"},"difficulty":{"type":"string","description":"Difficulty level","enum":["beginner","intermediate","advanced"]},"duration_minutes":{"type":["null","integer"],"description":"Length of the talk in minutes","default":30},"id":{"type":"integer"},"lightning":{"type":"boolean","description":"Whether this is a lightning talk"},"scheduled_at":{"type":["null","string"],"format":"date-time","description":"Scheduled datetime (if scheduled)"},"slides_url":{"type":["null","string"],"description":"URL to the slide deck"},"speaker_id":{"type":"integer","description":"The speaker presenting this talk"},"title":{"type":"string","description":"Title of the talk"},"track":{"type":["null","string"],"description":"Conference track","enum":["ai","beautiful_ruby","weird_ruby"]},"updated_at":{"type":"string","format":"date-time"}},"required":["abstract","accepted","difficulty","lightning","speaker_id","title"],"type":"object","additionalProperties":false}}}},"422":{"description":"Failed to update talk","content":{"application/json":{"schema":{"type":"object","properties":{"errors":{"type":"array","items":{"type":"string"}}}}}}}}},"put":{"summary":"Update talk","description":"Updates and returns data for talk","parameters":[{"name":"id","in":"path","description":"Talk ID","required":true,"schema":{"type":"number"}}],"requestBody":{"required":true,"content":{"application/json":{"schema":{"properties":{"abstract":{"type":"string","description":"Detailed description of the talk"},"accepted":{"type":"boolean","description":"Whether the talk has been accepted by the program committee"},"difficulty":{"type":"string","description":"Difficulty level","enum":["beginner","intermediate","advanced"]},"duration_minutes":{"type":["null","integer"],"description":"Length of the talk in minutes","default":30},"lightning":{"type":"boolean","description":"Whether this is a lightning talk"},"scheduled_at":{"type":["null","string"],"format":"date-time","description":"Scheduled datetime (if scheduled)"},"slides_url":{"type":["null","string"],"description":"URL to the slide deck"},"speaker_id":{"type":"integer","description":"The speaker presenting this talk"},"title":{"type":"string","description":"Title of the talk"},"track":{"type":["null","string"],"description":"Conference track","enum":["ai","beautiful_ruby","weird_ruby"]}},"required":["abstract","accepted","difficulty","lightning","speaker_id","title"],"type":"object","additionalProperties":false}}}},"responses":{"200":{"description":"Updated talk","content":{"application/json":{"schema":{"properties":{"abstract":{"type":"string","description":"Detailed description of the talk"},"accepted":{"type":"boolean","description":"Whether the talk has been accepted by the program committee"},"created_at":{"type":"string","format":"date-time"},"difficulty":{"type":"string","description":"Difficulty level","enum":["beginner","intermediate","advanced"]},"duration_minutes":{"type":["null","integer"],"description":"Length of the talk in minutes","default":30},"id":{"type":"integer"},"lightning":{"type":"boolean","description":"Whether this is a lightning talk"},"scheduled_at":{"type":["null","string"],"format":"date-time","description":"Scheduled datetime (if scheduled)"},"slides_url":{"type":["null","string"],"description":"URL to the slide deck"},"speaker_id":{"type":"integer","description":"The speaker presenting this talk"},"title":{"type":"string","description":"Title of the talk"},"track":{"type":["null","string"],"description":"Conference track","enum":["ai","beautiful_ruby","weird_ruby"]},"updated_at":{"type":"string","format":"date-time"}},"required":["abstract","accepted","difficulty","lightning","speaker_id","title"],"type":"object","additionalProperties":false}}}},"422":{"description":"Failed to update talk","content":{"application/json":{"schema":{"type":"object","properties":{"errors":{"type":"array","items":{"type":"string"}}}}}}}}},"delete":{"summary":"Delete talk","description":"Deletes a specific talk","parameters":[{"name":"id","in":"path","description":"Talk ID","required":true,"schema":{"type":"number"}}],"responses":{"204":{"description":"Successfully deleted talk"},"422":{"description":"Failed to delete talk","content":{"application/json":{"schema":{"type":"object","properties":{"errors":{"type":"array","items":{"type":"string"}}}}}}}}}},"/talks":{"get":{"summary":"Fetch talks","description":"Returns data for all talks","parameters":[],"responses":{"200":{"description":"All talks found","content":{"application/json":{"schema":{"type":"array","items":{"properties":{"abstract":{"type":"string","description":"Detailed description of the talk"},"accepted":{"type":"boolean","description":"Whether the talk has been accepted by the program committee"},"created_at":{"type":"string","format":"date-time"},"difficulty":{"type":"string","description":"Difficulty level","enum":["beginner","intermediate","advanced"]},"duration_minutes":{"type":["null","integer"],"description":"Length of the talk in minutes","default":30},"id":{"type":"integer"},"lightning":{"type":"boolean","description":"Whether this is a lightning talk"},"scheduled_at":{"type":["null","string"],"format":"date-time","description":"Scheduled datetime (if scheduled)"},"slides_url":{"type":["null","string"],"description":"URL to the slide deck"},"speaker_id":{"type":"integer","description":"The speaker presenting this talk"},"title":{"type":"string","description":"Title of the talk"},"track":{"type":["null","string"],"description":"Conference track","enum":["ai","beautiful_ruby","weird_ruby"]},"updated_at":{"type":"string","format":"date-time"}},"required":["abstract","accepted","difficulty","lightning","speaker_id","title"],"type":"object","additionalProperties":false}}}}}}},"post":{"summary":"Create talk","description":"Creates and returns data for new talk","parameters":[],"requestBody":{"required":true,"content":{"application/json":{"schema":{"properties":{"abstract":{"type":"string","description":"Detailed description of the talk"},"accepted":{"type":"boolean","description":"Whether the talk has been accepted by the program committee"},"difficulty":{"type":"string","description":"Difficulty level","enum":["beginner","intermediate","advanced"]},"duration_minutes":{"type":["null","integer"],"description":"Length of the talk in minutes","default":30},"lightning":{"type":"boolean","description":"Whether this is a lightning talk"},"scheduled_at":{"type":["null","string"],"format":"date-time","description":"Scheduled datetime (if scheduled)"},"slides_url":{"type":["null","string"],"description":"URL to the slide deck"},"speaker_id":{"type":"integer","description":"The speaker presenting this talk"},"title":{"type":"string","description":"Title of the talk"},"track":{"type":["null","string"],"description":"Conference track","enum":["ai","beautiful_ruby","weird_ruby"]}},"required":["abstract","accepted","difficulty","lightning","speaker_id","title"],"type":"object","additionalProperties":false}}}},"responses":{"201":{"description":"Created talk","content":{"application/json":{"schema":{"properties":{"abstract":{"type":"string","description":"Detailed description of the talk"},"accepted":{"type":"boolean","description":"Whether the talk has been accepted by the program committee"},"created_at":{"type":"string","format":"date-time"},"difficulty":{"type":"string","description":"Difficulty level","enum":["beginner","intermediate","advanced"]},"duration_minutes":{"type":["null","integer"],"description":"Length of the talk in minutes","default":30},"id":{"type":"integer"},"lightning":{"type":"boolean","description":"Whether this is a lightning talk"},"scheduled_at":{"type":["null","string"],"format":"date-time","description":"Scheduled datetime (if scheduled)"},"slides_url":{"type":["null","string"],"description":"URL to the slide deck"},"speaker_id":{"type":"integer","description":"The speaker presenting this talk"},"title":{"type":"string","description":"Title of the talk"},"track":{"type":["null","string"],"description":"Conference track","enum":["ai","beautiful_ruby","weird_ruby"]},"updated_at":{"type":"string","format":"date-time"}},"required":["abstract","accepted","difficulty","lightning","speaker_id","title"],"type":"object","additionalProperties":false}}}},"422":{"description":"Failed to create talk","content":{"application/json":{"schema":{"type":"object","properties":{"errors":{"type":"array","items":{"type":"string"}}}}}}}}}}}}
+{
+  "openapi": "3.1.1",
+  "info": {
+    "title": "CRUD API",
+    "version": "v1"
+  },
+  "paths": {
+    "/reviews/{id}": {
+      "get": {
+        "summary": "Fetch review",
+        "description": "Returns data for a specific review",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "description": "Review ID",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Review found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "body": {
+                      "type": [
+                        "null",
+                        "string"
+                      ],
+                      "description": "Written review text"
+                    },
+                    "created_at": {
+                      "type": "string",
+                      "format": "date-time"
+                    },
+                    "id": {
+                      "type": "integer"
+                    },
+                    "rating": {
+                      "type": "integer",
+                      "description": "Rating from 1 to 5"
+                    },
+                    "reviewer_name": {
+                      "type": "string",
+                      "description": "Name of the reviewer"
+                    },
+                    "talk_id": {
+                      "type": "integer",
+                      "description": "The talk being reviewed"
+                    },
+                    "updated_at": {
+                      "type": "string",
+                      "format": "date-time"
+                    }
+                  },
+                  "required": [
+                    "rating",
+                    "reviewer_name",
+                    "talk_id"
+                  ],
+                  "type": "object",
+                  "additionalProperties": false
+                }
+              }
+            }
+          }
+        }
+      },
+      "patch": {
+        "summary": "Update review",
+        "description": "Updates and returns data for review",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "description": "Review ID",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "body": {
+                    "type": [
+                      "null",
+                      "string"
+                    ],
+                    "description": "Written review text"
+                  },
+                  "rating": {
+                    "type": "integer",
+                    "description": "Rating from 1 to 5"
+                  },
+                  "reviewer_name": {
+                    "type": "string",
+                    "description": "Name of the reviewer"
+                  },
+                  "talk_id": {
+                    "type": "integer",
+                    "description": "The talk being reviewed"
+                  }
+                },
+                "required": [
+                  "rating",
+                  "reviewer_name",
+                  "talk_id"
+                ],
+                "type": "object",
+                "additionalProperties": false
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Updated review",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "body": {
+                      "type": [
+                        "null",
+                        "string"
+                      ],
+                      "description": "Written review text"
+                    },
+                    "created_at": {
+                      "type": "string",
+                      "format": "date-time"
+                    },
+                    "id": {
+                      "type": "integer"
+                    },
+                    "rating": {
+                      "type": "integer",
+                      "description": "Rating from 1 to 5"
+                    },
+                    "reviewer_name": {
+                      "type": "string",
+                      "description": "Name of the reviewer"
+                    },
+                    "talk_id": {
+                      "type": "integer",
+                      "description": "The talk being reviewed"
+                    },
+                    "updated_at": {
+                      "type": "string",
+                      "format": "date-time"
+                    }
+                  },
+                  "required": [
+                    "rating",
+                    "reviewer_name",
+                    "talk_id"
+                  ],
+                  "type": "object",
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Failed to update review",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "errors": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "put": {
+        "summary": "Update review",
+        "description": "Updates and returns data for review",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "description": "Review ID",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "body": {
+                    "type": [
+                      "null",
+                      "string"
+                    ],
+                    "description": "Written review text"
+                  },
+                  "rating": {
+                    "type": "integer",
+                    "description": "Rating from 1 to 5"
+                  },
+                  "reviewer_name": {
+                    "type": "string",
+                    "description": "Name of the reviewer"
+                  },
+                  "talk_id": {
+                    "type": "integer",
+                    "description": "The talk being reviewed"
+                  }
+                },
+                "required": [
+                  "rating",
+                  "reviewer_name",
+                  "talk_id"
+                ],
+                "type": "object",
+                "additionalProperties": false
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Updated review",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "body": {
+                      "type": [
+                        "null",
+                        "string"
+                      ],
+                      "description": "Written review text"
+                    },
+                    "created_at": {
+                      "type": "string",
+                      "format": "date-time"
+                    },
+                    "id": {
+                      "type": "integer"
+                    },
+                    "rating": {
+                      "type": "integer",
+                      "description": "Rating from 1 to 5"
+                    },
+                    "reviewer_name": {
+                      "type": "string",
+                      "description": "Name of the reviewer"
+                    },
+                    "talk_id": {
+                      "type": "integer",
+                      "description": "The talk being reviewed"
+                    },
+                    "updated_at": {
+                      "type": "string",
+                      "format": "date-time"
+                    }
+                  },
+                  "required": [
+                    "rating",
+                    "reviewer_name",
+                    "talk_id"
+                  ],
+                  "type": "object",
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Failed to update review",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "errors": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "summary": "Delete review",
+        "description": "Deletes a specific review",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "description": "Review ID",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Successfully deleted review"
+          },
+          "422": {
+            "description": "Failed to delete review",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "errors": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/reviews": {
+      "get": {
+        "summary": "Fetch reviews",
+        "description": "Returns data for all reviews",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "All reviews found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "properties": {
+                      "body": {
+                        "type": [
+                          "null",
+                          "string"
+                        ],
+                        "description": "Written review text"
+                      },
+                      "created_at": {
+                        "type": "string",
+                        "format": "date-time"
+                      },
+                      "id": {
+                        "type": "integer"
+                      },
+                      "rating": {
+                        "type": "integer",
+                        "description": "Rating from 1 to 5"
+                      },
+                      "reviewer_name": {
+                        "type": "string",
+                        "description": "Name of the reviewer"
+                      },
+                      "talk_id": {
+                        "type": "integer",
+                        "description": "The talk being reviewed"
+                      },
+                      "updated_at": {
+                        "type": "string",
+                        "format": "date-time"
+                      }
+                    },
+                    "required": [
+                      "rating",
+                      "reviewer_name",
+                      "talk_id"
+                    ],
+                    "type": "object",
+                    "additionalProperties": false
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "summary": "Create review",
+        "description": "Creates and returns data for new review",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "body": {
+                    "type": [
+                      "null",
+                      "string"
+                    ],
+                    "description": "Written review text"
+                  },
+                  "rating": {
+                    "type": "integer",
+                    "description": "Rating from 1 to 5"
+                  },
+                  "reviewer_name": {
+                    "type": "string",
+                    "description": "Name of the reviewer"
+                  },
+                  "talk_id": {
+                    "type": "integer",
+                    "description": "The talk being reviewed"
+                  }
+                },
+                "required": [
+                  "rating",
+                  "reviewer_name",
+                  "talk_id"
+                ],
+                "type": "object",
+                "additionalProperties": false
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Created review",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "body": {
+                      "type": [
+                        "null",
+                        "string"
+                      ],
+                      "description": "Written review text"
+                    },
+                    "created_at": {
+                      "type": "string",
+                      "format": "date-time"
+                    },
+                    "id": {
+                      "type": "integer"
+                    },
+                    "rating": {
+                      "type": "integer",
+                      "description": "Rating from 1 to 5"
+                    },
+                    "reviewer_name": {
+                      "type": "string",
+                      "description": "Name of the reviewer"
+                    },
+                    "talk_id": {
+                      "type": "integer",
+                      "description": "The talk being reviewed"
+                    },
+                    "updated_at": {
+                      "type": "string",
+                      "format": "date-time"
+                    }
+                  },
+                  "required": [
+                    "rating",
+                    "reviewer_name",
+                    "talk_id"
+                  ],
+                  "type": "object",
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Failed to create review",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "errors": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/speakers/{id}": {
+      "get": {
+        "summary": "Fetch speaker",
+        "description": "Returns data for a specific speaker",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "description": "Speaker ID",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Speaker found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "bio": {
+                      "type": [
+                        "null",
+                        "string"
+                      ],
+                      "description": "Speaker biography for the conference program"
+                    },
+                    "company": {
+                      "type": [
+                        "null",
+                        "string"
+                      ],
+                      "description": "Current employer or organization"
+                    },
+                    "created_at": {
+                      "type": "string",
+                      "format": "date-time"
+                    },
+                    "email": {
+                      "type": "string",
+                      "description": "Contact email address (unique per speaker)"
+                    },
+                    "id": {
+                      "type": "integer"
+                    },
+                    "name": {
+                      "type": "string",
+                      "description": "Full name of the speaker"
+                    },
+                    "scholar": {
+                      "type": "boolean",
+                      "description": "Whether the speaker is part of the Scholars program"
+                    },
+                    "updated_at": {
+                      "type": "string",
+                      "format": "date-time"
+                    },
+                    "website": {
+                      "type": [
+                        "null",
+                        "string"
+                      ],
+                      "description": "Personal or professional website URL"
+                    }
+                  },
+                  "required": [
+                    "email",
+                    "name",
+                    "scholar"
+                  ],
+                  "type": "object",
+                  "additionalProperties": false
+                }
+              }
+            }
+          }
+        }
+      },
+      "patch": {
+        "summary": "Update speaker",
+        "description": "Updates and returns data for speaker",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "description": "Speaker ID",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "bio": {
+                    "type": [
+                      "null",
+                      "string"
+                    ],
+                    "description": "Speaker biography for the conference program"
+                  },
+                  "company": {
+                    "type": [
+                      "null",
+                      "string"
+                    ],
+                    "description": "Current employer or organization"
+                  },
+                  "email": {
+                    "type": "string",
+                    "description": "Contact email address (unique per speaker)"
+                  },
+                  "name": {
+                    "type": "string",
+                    "description": "Full name of the speaker"
+                  },
+                  "scholar": {
+                    "type": "boolean",
+                    "description": "Whether the speaker is part of the Scholars program"
+                  },
+                  "website": {
+                    "type": [
+                      "null",
+                      "string"
+                    ],
+                    "description": "Personal or professional website URL"
+                  }
+                },
+                "required": [
+                  "email",
+                  "name",
+                  "scholar"
+                ],
+                "type": "object",
+                "additionalProperties": false
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Updated speaker",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "bio": {
+                      "type": [
+                        "null",
+                        "string"
+                      ],
+                      "description": "Speaker biography for the conference program"
+                    },
+                    "company": {
+                      "type": [
+                        "null",
+                        "string"
+                      ],
+                      "description": "Current employer or organization"
+                    },
+                    "created_at": {
+                      "type": "string",
+                      "format": "date-time"
+                    },
+                    "email": {
+                      "type": "string",
+                      "description": "Contact email address (unique per speaker)"
+                    },
+                    "id": {
+                      "type": "integer"
+                    },
+                    "name": {
+                      "type": "string",
+                      "description": "Full name of the speaker"
+                    },
+                    "scholar": {
+                      "type": "boolean",
+                      "description": "Whether the speaker is part of the Scholars program"
+                    },
+                    "updated_at": {
+                      "type": "string",
+                      "format": "date-time"
+                    },
+                    "website": {
+                      "type": [
+                        "null",
+                        "string"
+                      ],
+                      "description": "Personal or professional website URL"
+                    }
+                  },
+                  "required": [
+                    "email",
+                    "name",
+                    "scholar"
+                  ],
+                  "type": "object",
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Failed to update speaker",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "errors": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "put": {
+        "summary": "Update speaker",
+        "description": "Updates and returns data for speaker",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "description": "Speaker ID",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "bio": {
+                    "type": [
+                      "null",
+                      "string"
+                    ],
+                    "description": "Speaker biography for the conference program"
+                  },
+                  "company": {
+                    "type": [
+                      "null",
+                      "string"
+                    ],
+                    "description": "Current employer or organization"
+                  },
+                  "email": {
+                    "type": "string",
+                    "description": "Contact email address (unique per speaker)"
+                  },
+                  "name": {
+                    "type": "string",
+                    "description": "Full name of the speaker"
+                  },
+                  "scholar": {
+                    "type": "boolean",
+                    "description": "Whether the speaker is part of the Scholars program"
+                  },
+                  "website": {
+                    "type": [
+                      "null",
+                      "string"
+                    ],
+                    "description": "Personal or professional website URL"
+                  }
+                },
+                "required": [
+                  "email",
+                  "name",
+                  "scholar"
+                ],
+                "type": "object",
+                "additionalProperties": false
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Updated speaker",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "bio": {
+                      "type": [
+                        "null",
+                        "string"
+                      ],
+                      "description": "Speaker biography for the conference program"
+                    },
+                    "company": {
+                      "type": [
+                        "null",
+                        "string"
+                      ],
+                      "description": "Current employer or organization"
+                    },
+                    "created_at": {
+                      "type": "string",
+                      "format": "date-time"
+                    },
+                    "email": {
+                      "type": "string",
+                      "description": "Contact email address (unique per speaker)"
+                    },
+                    "id": {
+                      "type": "integer"
+                    },
+                    "name": {
+                      "type": "string",
+                      "description": "Full name of the speaker"
+                    },
+                    "scholar": {
+                      "type": "boolean",
+                      "description": "Whether the speaker is part of the Scholars program"
+                    },
+                    "updated_at": {
+                      "type": "string",
+                      "format": "date-time"
+                    },
+                    "website": {
+                      "type": [
+                        "null",
+                        "string"
+                      ],
+                      "description": "Personal or professional website URL"
+                    }
+                  },
+                  "required": [
+                    "email",
+                    "name",
+                    "scholar"
+                  ],
+                  "type": "object",
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Failed to update speaker",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "errors": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "summary": "Delete speaker",
+        "description": "Deletes a specific speaker",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "description": "Speaker ID",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Successfully deleted speaker"
+          },
+          "422": {
+            "description": "Failed to delete speaker",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "errors": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/speakers": {
+      "get": {
+        "summary": "Fetch speakers",
+        "description": "Returns data for all speakers",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "All speakers found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "properties": {
+                      "bio": {
+                        "type": [
+                          "null",
+                          "string"
+                        ],
+                        "description": "Speaker biography for the conference program"
+                      },
+                      "company": {
+                        "type": [
+                          "null",
+                          "string"
+                        ],
+                        "description": "Current employer or organization"
+                      },
+                      "created_at": {
+                        "type": "string",
+                        "format": "date-time"
+                      },
+                      "email": {
+                        "type": "string",
+                        "description": "Contact email address (unique per speaker)"
+                      },
+                      "id": {
+                        "type": "integer"
+                      },
+                      "name": {
+                        "type": "string",
+                        "description": "Full name of the speaker"
+                      },
+                      "scholar": {
+                        "type": "boolean",
+                        "description": "Whether the speaker is part of the Scholars program"
+                      },
+                      "updated_at": {
+                        "type": "string",
+                        "format": "date-time"
+                      },
+                      "website": {
+                        "type": [
+                          "null",
+                          "string"
+                        ],
+                        "description": "Personal or professional website URL"
+                      }
+                    },
+                    "required": [
+                      "email",
+                      "name",
+                      "scholar"
+                    ],
+                    "type": "object",
+                    "additionalProperties": false
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "summary": "Create speaker",
+        "description": "Creates and returns data for new speaker",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "bio": {
+                    "type": [
+                      "null",
+                      "string"
+                    ],
+                    "description": "Speaker biography for the conference program"
+                  },
+                  "company": {
+                    "type": [
+                      "null",
+                      "string"
+                    ],
+                    "description": "Current employer or organization"
+                  },
+                  "email": {
+                    "type": "string",
+                    "description": "Contact email address (unique per speaker)"
+                  },
+                  "name": {
+                    "type": "string",
+                    "description": "Full name of the speaker"
+                  },
+                  "scholar": {
+                    "type": "boolean",
+                    "description": "Whether the speaker is part of the Scholars program"
+                  },
+                  "website": {
+                    "type": [
+                      "null",
+                      "string"
+                    ],
+                    "description": "Personal or professional website URL"
+                  }
+                },
+                "required": [
+                  "email",
+                  "name",
+                  "scholar"
+                ],
+                "type": "object",
+                "additionalProperties": false
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Created speaker",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "bio": {
+                      "type": [
+                        "null",
+                        "string"
+                      ],
+                      "description": "Speaker biography for the conference program"
+                    },
+                    "company": {
+                      "type": [
+                        "null",
+                        "string"
+                      ],
+                      "description": "Current employer or organization"
+                    },
+                    "created_at": {
+                      "type": "string",
+                      "format": "date-time"
+                    },
+                    "email": {
+                      "type": "string",
+                      "description": "Contact email address (unique per speaker)"
+                    },
+                    "id": {
+                      "type": "integer"
+                    },
+                    "name": {
+                      "type": "string",
+                      "description": "Full name of the speaker"
+                    },
+                    "scholar": {
+                      "type": "boolean",
+                      "description": "Whether the speaker is part of the Scholars program"
+                    },
+                    "updated_at": {
+                      "type": "string",
+                      "format": "date-time"
+                    },
+                    "website": {
+                      "type": [
+                        "null",
+                        "string"
+                      ],
+                      "description": "Personal or professional website URL"
+                    }
+                  },
+                  "required": [
+                    "email",
+                    "name",
+                    "scholar"
+                  ],
+                  "type": "object",
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Failed to create speaker",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "errors": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/talks/{id}": {
+      "get": {
+        "summary": "Fetch talk",
+        "description": "Returns data for a specific talk",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "description": "Talk ID",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Talk found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "abstract": {
+                      "type": "string",
+                      "description": "Detailed description of the talk"
+                    },
+                    "accepted": {
+                      "type": "boolean",
+                      "description": "Whether the talk has been accepted by the program committee"
+                    },
+                    "created_at": {
+                      "type": "string",
+                      "format": "date-time"
+                    },
+                    "difficulty": {
+                      "type": "string",
+                      "description": "Difficulty level",
+                      "enum": [
+                        "beginner",
+                        "intermediate",
+                        "advanced"
+                      ]
+                    },
+                    "duration_minutes": {
+                      "type": [
+                        "null",
+                        "integer"
+                      ],
+                      "description": "Length of the talk in minutes",
+                      "default": 30
+                    },
+                    "id": {
+                      "type": "integer"
+                    },
+                    "lightning": {
+                      "type": "boolean",
+                      "description": "Whether this is a lightning talk"
+                    },
+                    "scheduled_at": {
+                      "type": [
+                        "null",
+                        "string"
+                      ],
+                      "format": "date-time",
+                      "description": "Scheduled datetime (if scheduled)"
+                    },
+                    "slides_url": {
+                      "type": [
+                        "null",
+                        "string"
+                      ],
+                      "description": "URL to the slide deck"
+                    },
+                    "speaker_id": {
+                      "type": "integer",
+                      "description": "The speaker presenting this talk"
+                    },
+                    "title": {
+                      "type": "string",
+                      "description": "Title of the talk"
+                    },
+                    "track": {
+                      "type": [
+                        "null",
+                        "string"
+                      ],
+                      "description": "Conference track",
+                      "enum": [
+                        "ai",
+                        "beautiful_ruby",
+                        "weird_ruby"
+                      ]
+                    },
+                    "updated_at": {
+                      "type": "string",
+                      "format": "date-time"
+                    }
+                  },
+                  "required": [
+                    "abstract",
+                    "accepted",
+                    "difficulty",
+                    "lightning",
+                    "speaker_id",
+                    "title"
+                  ],
+                  "type": "object",
+                  "additionalProperties": false
+                }
+              }
+            }
+          }
+        }
+      },
+      "patch": {
+        "summary": "Update talk",
+        "description": "Updates and returns data for talk",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "description": "Talk ID",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "abstract": {
+                    "type": "string",
+                    "description": "Detailed description of the talk"
+                  },
+                  "accepted": {
+                    "type": "boolean",
+                    "description": "Whether the talk has been accepted by the program committee"
+                  },
+                  "difficulty": {
+                    "type": "string",
+                    "description": "Difficulty level",
+                    "enum": [
+                      "beginner",
+                      "intermediate",
+                      "advanced"
+                    ]
+                  },
+                  "duration_minutes": {
+                    "type": [
+                      "null",
+                      "integer"
+                    ],
+                    "description": "Length of the talk in minutes",
+                    "default": 30
+                  },
+                  "lightning": {
+                    "type": "boolean",
+                    "description": "Whether this is a lightning talk"
+                  },
+                  "scheduled_at": {
+                    "type": [
+                      "null",
+                      "string"
+                    ],
+                    "format": "date-time",
+                    "description": "Scheduled datetime (if scheduled)"
+                  },
+                  "slides_url": {
+                    "type": [
+                      "null",
+                      "string"
+                    ],
+                    "description": "URL to the slide deck"
+                  },
+                  "speaker_id": {
+                    "type": "integer",
+                    "description": "The speaker presenting this talk"
+                  },
+                  "title": {
+                    "type": "string",
+                    "description": "Title of the talk"
+                  },
+                  "track": {
+                    "type": [
+                      "null",
+                      "string"
+                    ],
+                    "description": "Conference track",
+                    "enum": [
+                      "ai",
+                      "beautiful_ruby",
+                      "weird_ruby"
+                    ]
+                  }
+                },
+                "required": [
+                  "abstract",
+                  "accepted",
+                  "difficulty",
+                  "lightning",
+                  "speaker_id",
+                  "title"
+                ],
+                "type": "object",
+                "additionalProperties": false
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Updated talk",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "abstract": {
+                      "type": "string",
+                      "description": "Detailed description of the talk"
+                    },
+                    "accepted": {
+                      "type": "boolean",
+                      "description": "Whether the talk has been accepted by the program committee"
+                    },
+                    "created_at": {
+                      "type": "string",
+                      "format": "date-time"
+                    },
+                    "difficulty": {
+                      "type": "string",
+                      "description": "Difficulty level",
+                      "enum": [
+                        "beginner",
+                        "intermediate",
+                        "advanced"
+                      ]
+                    },
+                    "duration_minutes": {
+                      "type": [
+                        "null",
+                        "integer"
+                      ],
+                      "description": "Length of the talk in minutes",
+                      "default": 30
+                    },
+                    "id": {
+                      "type": "integer"
+                    },
+                    "lightning": {
+                      "type": "boolean",
+                      "description": "Whether this is a lightning talk"
+                    },
+                    "scheduled_at": {
+                      "type": [
+                        "null",
+                        "string"
+                      ],
+                      "format": "date-time",
+                      "description": "Scheduled datetime (if scheduled)"
+                    },
+                    "slides_url": {
+                      "type": [
+                        "null",
+                        "string"
+                      ],
+                      "description": "URL to the slide deck"
+                    },
+                    "speaker_id": {
+                      "type": "integer",
+                      "description": "The speaker presenting this talk"
+                    },
+                    "title": {
+                      "type": "string",
+                      "description": "Title of the talk"
+                    },
+                    "track": {
+                      "type": [
+                        "null",
+                        "string"
+                      ],
+                      "description": "Conference track",
+                      "enum": [
+                        "ai",
+                        "beautiful_ruby",
+                        "weird_ruby"
+                      ]
+                    },
+                    "updated_at": {
+                      "type": "string",
+                      "format": "date-time"
+                    }
+                  },
+                  "required": [
+                    "abstract",
+                    "accepted",
+                    "difficulty",
+                    "lightning",
+                    "speaker_id",
+                    "title"
+                  ],
+                  "type": "object",
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Failed to update talk",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "errors": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "put": {
+        "summary": "Update talk",
+        "description": "Updates and returns data for talk",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "description": "Talk ID",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "abstract": {
+                    "type": "string",
+                    "description": "Detailed description of the talk"
+                  },
+                  "accepted": {
+                    "type": "boolean",
+                    "description": "Whether the talk has been accepted by the program committee"
+                  },
+                  "difficulty": {
+                    "type": "string",
+                    "description": "Difficulty level",
+                    "enum": [
+                      "beginner",
+                      "intermediate",
+                      "advanced"
+                    ]
+                  },
+                  "duration_minutes": {
+                    "type": [
+                      "null",
+                      "integer"
+                    ],
+                    "description": "Length of the talk in minutes",
+                    "default": 30
+                  },
+                  "lightning": {
+                    "type": "boolean",
+                    "description": "Whether this is a lightning talk"
+                  },
+                  "scheduled_at": {
+                    "type": [
+                      "null",
+                      "string"
+                    ],
+                    "format": "date-time",
+                    "description": "Scheduled datetime (if scheduled)"
+                  },
+                  "slides_url": {
+                    "type": [
+                      "null",
+                      "string"
+                    ],
+                    "description": "URL to the slide deck"
+                  },
+                  "speaker_id": {
+                    "type": "integer",
+                    "description": "The speaker presenting this talk"
+                  },
+                  "title": {
+                    "type": "string",
+                    "description": "Title of the talk"
+                  },
+                  "track": {
+                    "type": [
+                      "null",
+                      "string"
+                    ],
+                    "description": "Conference track",
+                    "enum": [
+                      "ai",
+                      "beautiful_ruby",
+                      "weird_ruby"
+                    ]
+                  }
+                },
+                "required": [
+                  "abstract",
+                  "accepted",
+                  "difficulty",
+                  "lightning",
+                  "speaker_id",
+                  "title"
+                ],
+                "type": "object",
+                "additionalProperties": false
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Updated talk",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "abstract": {
+                      "type": "string",
+                      "description": "Detailed description of the talk"
+                    },
+                    "accepted": {
+                      "type": "boolean",
+                      "description": "Whether the talk has been accepted by the program committee"
+                    },
+                    "created_at": {
+                      "type": "string",
+                      "format": "date-time"
+                    },
+                    "difficulty": {
+                      "type": "string",
+                      "description": "Difficulty level",
+                      "enum": [
+                        "beginner",
+                        "intermediate",
+                        "advanced"
+                      ]
+                    },
+                    "duration_minutes": {
+                      "type": [
+                        "null",
+                        "integer"
+                      ],
+                      "description": "Length of the talk in minutes",
+                      "default": 30
+                    },
+                    "id": {
+                      "type": "integer"
+                    },
+                    "lightning": {
+                      "type": "boolean",
+                      "description": "Whether this is a lightning talk"
+                    },
+                    "scheduled_at": {
+                      "type": [
+                        "null",
+                        "string"
+                      ],
+                      "format": "date-time",
+                      "description": "Scheduled datetime (if scheduled)"
+                    },
+                    "slides_url": {
+                      "type": [
+                        "null",
+                        "string"
+                      ],
+                      "description": "URL to the slide deck"
+                    },
+                    "speaker_id": {
+                      "type": "integer",
+                      "description": "The speaker presenting this talk"
+                    },
+                    "title": {
+                      "type": "string",
+                      "description": "Title of the talk"
+                    },
+                    "track": {
+                      "type": [
+                        "null",
+                        "string"
+                      ],
+                      "description": "Conference track",
+                      "enum": [
+                        "ai",
+                        "beautiful_ruby",
+                        "weird_ruby"
+                      ]
+                    },
+                    "updated_at": {
+                      "type": "string",
+                      "format": "date-time"
+                    }
+                  },
+                  "required": [
+                    "abstract",
+                    "accepted",
+                    "difficulty",
+                    "lightning",
+                    "speaker_id",
+                    "title"
+                  ],
+                  "type": "object",
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Failed to update talk",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "errors": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "summary": "Delete talk",
+        "description": "Deletes a specific talk",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "description": "Talk ID",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Successfully deleted talk"
+          },
+          "422": {
+            "description": "Failed to delete talk",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "errors": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/talks": {
+      "get": {
+        "summary": "Fetch talks",
+        "description": "Returns data for all talks",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "All talks found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "properties": {
+                      "abstract": {
+                        "type": "string",
+                        "description": "Detailed description of the talk"
+                      },
+                      "accepted": {
+                        "type": "boolean",
+                        "description": "Whether the talk has been accepted by the program committee"
+                      },
+                      "created_at": {
+                        "type": "string",
+                        "format": "date-time"
+                      },
+                      "difficulty": {
+                        "type": "string",
+                        "description": "Difficulty level",
+                        "enum": [
+                          "beginner",
+                          "intermediate",
+                          "advanced"
+                        ]
+                      },
+                      "duration_minutes": {
+                        "type": [
+                          "null",
+                          "integer"
+                        ],
+                        "description": "Length of the talk in minutes",
+                        "default": 30
+                      },
+                      "id": {
+                        "type": "integer"
+                      },
+                      "lightning": {
+                        "type": "boolean",
+                        "description": "Whether this is a lightning talk"
+                      },
+                      "scheduled_at": {
+                        "type": [
+                          "null",
+                          "string"
+                        ],
+                        "format": "date-time",
+                        "description": "Scheduled datetime (if scheduled)"
+                      },
+                      "slides_url": {
+                        "type": [
+                          "null",
+                          "string"
+                        ],
+                        "description": "URL to the slide deck"
+                      },
+                      "speaker_id": {
+                        "type": "integer",
+                        "description": "The speaker presenting this talk"
+                      },
+                      "title": {
+                        "type": "string",
+                        "description": "Title of the talk"
+                      },
+                      "track": {
+                        "type": [
+                          "null",
+                          "string"
+                        ],
+                        "description": "Conference track",
+                        "enum": [
+                          "ai",
+                          "beautiful_ruby",
+                          "weird_ruby"
+                        ]
+                      },
+                      "updated_at": {
+                        "type": "string",
+                        "format": "date-time"
+                      }
+                    },
+                    "required": [
+                      "abstract",
+                      "accepted",
+                      "difficulty",
+                      "lightning",
+                      "speaker_id",
+                      "title"
+                    ],
+                    "type": "object",
+                    "additionalProperties": false
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "summary": "Create talk",
+        "description": "Creates and returns data for new talk",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "abstract": {
+                    "type": "string",
+                    "description": "Detailed description of the talk"
+                  },
+                  "accepted": {
+                    "type": "boolean",
+                    "description": "Whether the talk has been accepted by the program committee"
+                  },
+                  "difficulty": {
+                    "type": "string",
+                    "description": "Difficulty level",
+                    "enum": [
+                      "beginner",
+                      "intermediate",
+                      "advanced"
+                    ]
+                  },
+                  "duration_minutes": {
+                    "type": [
+                      "null",
+                      "integer"
+                    ],
+                    "description": "Length of the talk in minutes",
+                    "default": 30
+                  },
+                  "lightning": {
+                    "type": "boolean",
+                    "description": "Whether this is a lightning talk"
+                  },
+                  "scheduled_at": {
+                    "type": [
+                      "null",
+                      "string"
+                    ],
+                    "format": "date-time",
+                    "description": "Scheduled datetime (if scheduled)"
+                  },
+                  "slides_url": {
+                    "type": [
+                      "null",
+                      "string"
+                    ],
+                    "description": "URL to the slide deck"
+                  },
+                  "speaker_id": {
+                    "type": "integer",
+                    "description": "The speaker presenting this talk"
+                  },
+                  "title": {
+                    "type": "string",
+                    "description": "Title of the talk"
+                  },
+                  "track": {
+                    "type": [
+                      "null",
+                      "string"
+                    ],
+                    "description": "Conference track",
+                    "enum": [
+                      "ai",
+                      "beautiful_ruby",
+                      "weird_ruby"
+                    ]
+                  }
+                },
+                "required": [
+                  "abstract",
+                  "accepted",
+                  "difficulty",
+                  "lightning",
+                  "speaker_id",
+                  "title"
+                ],
+                "type": "object",
+                "additionalProperties": false
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Created talk",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "abstract": {
+                      "type": "string",
+                      "description": "Detailed description of the talk"
+                    },
+                    "accepted": {
+                      "type": "boolean",
+                      "description": "Whether the talk has been accepted by the program committee"
+                    },
+                    "created_at": {
+                      "type": "string",
+                      "format": "date-time"
+                    },
+                    "difficulty": {
+                      "type": "string",
+                      "description": "Difficulty level",
+                      "enum": [
+                        "beginner",
+                        "intermediate",
+                        "advanced"
+                      ]
+                    },
+                    "duration_minutes": {
+                      "type": [
+                        "null",
+                        "integer"
+                      ],
+                      "description": "Length of the talk in minutes",
+                      "default": 30
+                    },
+                    "id": {
+                      "type": "integer"
+                    },
+                    "lightning": {
+                      "type": "boolean",
+                      "description": "Whether this is a lightning talk"
+                    },
+                    "scheduled_at": {
+                      "type": [
+                        "null",
+                        "string"
+                      ],
+                      "format": "date-time",
+                      "description": "Scheduled datetime (if scheduled)"
+                    },
+                    "slides_url": {
+                      "type": [
+                        "null",
+                        "string"
+                      ],
+                      "description": "URL to the slide deck"
+                    },
+                    "speaker_id": {
+                      "type": "integer",
+                      "description": "The speaker presenting this talk"
+                    },
+                    "title": {
+                      "type": "string",
+                      "description": "Title of the talk"
+                    },
+                    "track": {
+                      "type": [
+                        "null",
+                        "string"
+                      ],
+                      "description": "Conference track",
+                      "enum": [
+                        "ai",
+                        "beautiful_ruby",
+                        "weird_ruby"
+                      ]
+                    },
+                    "updated_at": {
+                      "type": "string",
+                      "format": "date-time"
+                    }
+                  },
+                  "required": [
+                    "abstract",
+                    "accepted",
+                    "difficulty",
+                    "lightning",
+                    "speaker_id",
+                    "title"
+                  ],
+                  "type": "object",
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Failed to create talk",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "errors": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

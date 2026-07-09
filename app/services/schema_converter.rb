@@ -22,8 +22,13 @@ class SchemaConverter
   # @param exclude_non_writable [Boolean] whether the resulting schema should
   #   contain non-writable columns (e.g. for use when validating a GET vs a
   #   POST)
-  def for_single_record(exclude_non_writable: true)
-    to_json_schema(exclude_non_writable).merge(
+  # @param exclude_required [Boolean] whether the resulting schema should
+  #   contain required columns (updates, for example, would not require every
+  #   column)
+  def for_single_record(exclude_non_writable: true, exclude_required: false)
+    # The additionalProperties isn't doing much when paired with strong params,
+    # but it would be handy otherwise
+    to_json_schema(exclude_non_writable, exclude_required).merge(
       type: "object",
       additionalProperties: false
     )
@@ -52,7 +57,7 @@ class SchemaConverter
 
   private
 
-  def to_json_schema(exclude_non_writable)
+  def to_json_schema(exclude_non_writable, exclude_required = false)
     required = []
     sorted_columns = @klass.columns.sort_by(&:name)
     props = sorted_columns.each_with_object({}) do |column, schema_definition|
@@ -82,11 +87,13 @@ class SchemaConverter
       enum = @klass.defined_enums[column.name]
       column_schema[:enum] = enum.keys if enum
 
-      schema_definition[column.name] = column_schema
+      schema_definition[column.name] = column_schema.compact
       schema_definition
     end
 
-    {properties: props, required: required.sort}
+    schema = {properties: props}
+    schema[:required] = required.sort unless exclude_required
+    schema
   end
 
   def nullable?(column)
