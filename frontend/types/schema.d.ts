@@ -12,7 +12,7 @@ export interface paths {
             cookie?: never;
         };
         /**
-         * Get a specific review
+         * Fetch review
          * @description Returns data for a specific review
          */
         get: {
@@ -231,7 +231,7 @@ export interface paths {
             cookie?: never;
         };
         /**
-         * Get all reviews
+         * Fetch reviews
          * @description Returns data for all reviews
          */
         get: {
@@ -270,7 +270,7 @@ export interface paths {
         };
         put?: never;
         /**
-         * Create new review
+         * Create review
          * @description Creates and returns data for new review
          */
         post: {
@@ -345,7 +345,7 @@ export interface paths {
             cookie?: never;
         };
         /**
-         * Get a specific speaker
+         * Fetch speaker
          * @description Returns data for a specific speaker
          */
         get: {
@@ -584,7 +584,7 @@ export interface paths {
             cookie?: never;
         };
         /**
-         * Get all speakers
+         * Fetch speakers
          * @description Returns data for all speakers
          */
         get: {
@@ -627,7 +627,7 @@ export interface paths {
         };
         put?: never;
         /**
-         * Create new speaker
+         * Create speaker
          * @description Creates and returns data for new speaker
          */
         post: {
@@ -710,7 +710,7 @@ export interface paths {
             cookie?: never;
         };
         /**
-         * Get a specific talk
+         * Fetch talk
          * @description Returns data for a specific talk
          */
         get: {
@@ -1049,7 +1049,7 @@ export interface paths {
             cookie?: never;
         };
         /**
-         * Get all talks
+         * Fetch talks
          * @description Returns data for all talks
          */
         get: {
@@ -1112,7 +1112,7 @@ export interface paths {
         };
         put?: never;
         /**
-         * Create new talk
+         * Create talk
          * @description Creates and returns data for new talk
          */
         post: {

@@ -9,7 +9,3 @@ To get the tools working properly, note that I'm defaulting to running on port
 3001 rather than 3000. You can either just update that in the code directly, or
 you should be able to set SWAGGER_TOOLS_API_BASE_URL to http://localhost:3000 or
 whatever other URL you'd like.
-
-In its current state, a lot of classes don't hot-reload, so you'll have to
-restart your server if you're playing around with the code and don't see your
-changes.

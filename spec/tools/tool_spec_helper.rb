@@ -5,6 +5,7 @@ require "active_support/all"
 require "ruby_llm"
 
 root = File.expand_path("../..", __dir__)
+require "#{root}/lib/swagger_tool"
 require "#{root}/lib/tool_generator"
 require "#{root}/spec/support/shared_examples/swagger_tool_examples"
 

@@ -1,7 +1,6 @@
 # frozen_string_literal: true
 
 require "json"
-require_relative "tool_base"
 
 # Generates RubyLLM::Tool subclasses from an OpenAPI 3.1 JSON doc.
 #
@@ -84,8 +83,8 @@ class ToolGenerator
   end
 
   # Generates the execute method with named kwargs (if any) that calls
-  # perform_request from ToolBase. Required params become keyword arg; optional
-  # params have default values of `nil`.
+  # perform_request from SwaggerTool. Required params become keyword arg;
+  # optional params have default values of `nil`.
   #
   # We _could_ just alias perform_request to execute or even do away with this
   # altogether and just rename perform_request to execute, but this is a little
