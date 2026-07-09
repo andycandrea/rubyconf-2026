@@ -1,6 +1,3 @@
-require Rails.root.join("config/initializers/00_eager_load_models.rb")
-require Rails.root.join("app/services/schema_converter.rb")
-
 namespace :schema do
   desc "Generate an Open API schema based on the Rails schema"
   task generate: :environment do
@@ -23,7 +20,7 @@ namespace :schema do
         in: "path",
         description: "#{model_name.human} ID",
         required: true,
-        schema: {type: "number"}
+        schema: {type: "integer"}
       }
       error_schema = {
         "application/json": {
@@ -153,6 +150,6 @@ namespace :schema do
     end
 
     path = Rails.root.join("swagger/crud/swagger.json")
-    File.write(path, complete_schema.to_json)
+    File.write(path, JSON.pretty_generate(complete_schema))
   end
 end

@@ -55,11 +55,6 @@ ActiveRecord::Schema[8.1].define(version: 2026_06_13_181738) do
     t.check_constraint "track::text = ANY (ARRAY['Living with the Robots'::character varying, 'Beautiful Ruby'::character varying, 'Weird Ruby'::character varying]::text[])", name: "talks_track_values"
   end
 
-  create_table "test_things", force: :cascade do |t|
-    t.datetime "created_at", null: false
-    t.datetime "updated_at", null: false
-  end
-
   add_foreign_key "reviews", "talks"
   add_foreign_key "talks", "speakers"
 end
